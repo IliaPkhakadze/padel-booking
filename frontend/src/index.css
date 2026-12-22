@@ -236,7 +236,9 @@ input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow
 @media (max-width: 640px) {
   .hero { padding: 40px 26px; }
   .hero-title { font-size: 2.1rem; }
-  .nav-links { display: none; }
+  .navbar-inner { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 10px; gap: 10px; }
+  .nav-links { order: 3; width: 100%; justify-content: space-between; }
+  .nav-links a { padding: 7px 8px; font-size: 0.82rem; }
   .form-row { flex-direction: column; gap: 0; }
   .page-title { font-size: 1.6rem; }
   .nav-user { display: none; }

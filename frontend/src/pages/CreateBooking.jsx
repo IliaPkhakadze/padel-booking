@@ -53,6 +53,7 @@ export default function CreateBooking() {
     if (!form.customerContact.trim()) return t('valid.contact')
     if (!form.bookingDate) return t('valid.date')
     if (!form.startTime) return t('valid.startTime')
+    if (new Date(form.bookingDate + 'T' + form.startTime) < new Date()) return t('valid.past')
     if (!form.durationHours || Number(form.durationHours) < 1) return t('valid.duration')
 
     const digits = form.cardNumber.replace(/\s/g, '')

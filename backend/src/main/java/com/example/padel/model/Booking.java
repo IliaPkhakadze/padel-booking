@@ -1,8 +1,10 @@
 package com.example.padel.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
@@ -40,11 +42,17 @@ public class Booking {
     @JoinColumn(name = "court_id", nullable = false)
     private Court court;
 
+    // Nullable so that bookings created before this column existed still load.
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Booking() {
     }
 
     public Booking(String customerName, String customerContact, LocalDate bookingDate,
-                   LocalTime startTime, Integer durationHours, Court court,
+                   LocalTime startTime, Integer durationHours, Court court, User user,
                    boolean paid, String cardLast4) {
         this.customerName = customerName;
         this.customerContact = customerContact;
@@ -52,6 +60,7 @@ public class Booking {
         this.startTime = startTime;
         this.durationHours = durationHours;
         this.court = court;
+        this.user = user;
         this.paid = paid;
         this.cardLast4 = cardLast4;
     }
@@ -59,6 +68,19 @@ public class Booking {
     @Transient
     public LocalTime getEndTime() {
         return startTime.plusHours(durationHours);
+    }
+
+    // Date and time together, so bookings that run past midnight compare correctly.
+    @JsonIgnore
+    @Transient
+    public LocalDateTime getStartDateTime() {
+        return LocalDateTime.of(bookingDate, startTime);
+    }
+
+    @JsonIgnore
+    @Transient
+    public LocalDateTime getEndDateTime() {
+        return getStartDateTime().plusHours(durationHours);
     }
 
     public Long getId() { return id; }
@@ -79,4 +101,6 @@ public class Booking {
     public void setCardLast4(String cardLast4) { this.cardLast4 = cardLast4; }
     public Court getCourt() { return court; }
     public void setCourt(Court court) { this.court = court; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }

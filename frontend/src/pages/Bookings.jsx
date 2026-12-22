@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getBookings, deleteBooking } from '../api.js'
-import { useAuth } from '../context/AuthContext.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 
 function courtLabel(name, t) {
@@ -14,7 +13,6 @@ function courtLabel(name, t) {
 }
 
 export default function Bookings() {
-  const { user } = useAuth()
   const { t } = useLanguage()
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
@@ -50,12 +48,6 @@ export default function Bookings() {
         <p className="page-sub">{t('bookings.count', { n: bookings.length })}</p>
       </header>
 
-      {!user && (
-        <div className="message info">
-          {t('bookings.guest')} <Link to="/login">{t('nav.login')}</Link>
-        </div>
-      )}
-
       {bookings.length === 0 ? (
         <div className="empty-state">
           <p>{t('bookings.empty')}</p>
@@ -73,7 +65,7 @@ export default function Bookings() {
                 <th>{t('bookings.start')}</th>
                 <th>{t('bookings.hrs')}</th>
                 <th>{t('bookings.paid')}</th>
-                {user && <th></th>}
+                <th></th>
               </tr>
             </thead>
             <tbody>
@@ -86,13 +78,11 @@ export default function Bookings() {
                   <td>{b.startTime}</td>
                   <td>{b.durationHours}</td>
                   <td>{b.paid ? <span className="paid-badge">✓ •••• {b.cardLast4}</span> : '—'}</td>
-                  {user && (
-                    <td>
-                      <button className="btn btn-danger btn-small" onClick={() => handleCancel(b.id)}>
-                        {t('bookings.cancel')}
-                      </button>
-                    </td>
-                  )}
+                  <td>
+                    <button className="btn btn-danger btn-small" onClick={() => handleCancel(b.id)}>
+                      {t('bookings.cancel')}
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
