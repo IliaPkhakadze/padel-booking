@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -21,19 +22,20 @@ public class BookingController {
     }
 
     @GetMapping
-    public List<Booking> getAllBookings() {
-        return bookingService.getAllBookings();
+    public List<Booking> getMyBookings(Principal principal) {
+        return bookingService.getBookingsFor(principal.getName());
     }
 
     @PostMapping
-    public ResponseEntity<Booking> createBooking(@Valid @RequestBody BookingRequest request) {
-        Booking saved = bookingService.createBooking(request);
+    public ResponseEntity<Booking> createBooking(@Valid @RequestBody BookingRequest request,
+                                                 Principal principal) {
+        Booking saved = bookingService.createBooking(request, principal.getName());
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteBooking(@PathVariable Long id) {
-        bookingService.deleteBooking(id);
+    public ResponseEntity<Void> deleteBooking(@PathVariable Long id, Principal principal) {
+        bookingService.deleteBooking(id, principal.getName());
         return ResponseEntity.noContent().build();
     }
 }

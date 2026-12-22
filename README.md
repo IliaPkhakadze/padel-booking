@@ -4,6 +4,13 @@ A full-stack web application for reserving padel courts at Mziuri, Tbilisi.
 Visitors can browse courts in English or Georgian, register an account, pay
 through a demo checkout, and manage their reservations.
 
+## Team
+
+Built by a team of three:
+[IliaPkhakadze](https://github.com/IliaPkhakadze),
+[ananoo912](https://github.com/ananoo912) and
+[dmzhavanadze11-pixel](https://github.com/dmzhavanadze11-pixel).
+
 ## Technology
 
 | Layer     | Technology                                                    |
@@ -19,10 +26,11 @@ through a demo checkout, and manage their reservations.
 - Eight courts (Blue 1–4 and Red 1–4), all located at Mziuri, Tbilisi.
 - Full English and Georgian interface with a language switcher.
 - Account registration and login; passwords are stored as BCrypt hashes.
-- Court browsing and booking list are public; creating and cancelling a
-  booking require authentication.
+- Court browsing is public; creating, viewing and cancelling bookings require
+  authentication, and users see and cancel only their own bookings.
 - Booking flow includes a demo payment step (see note below).
-- Server-side prevention of overlapping bookings on the same court and date.
+- Server-side prevention of overlapping bookings on the same court,
+  including bookings that run past midnight, and of bookings in the past.
 - Responsive interface with a contact section and social links.
 
 ## Project structure
@@ -101,6 +109,13 @@ npm run dev
 
 The application runs on `http://localhost:5173`.
 
+## Tests
+
+```bash
+cd backend
+mvn test
+```
+
 ## REST API
 
 | Method | Endpoint               | Auth     | Description           |
@@ -111,10 +126,9 @@ The application runs on `http://localhost:5173`.
 | GET    | `/api/auth/me`         | Public   | Current user          |
 | GET    | `/api/courts`          | Public   | List courts           |
 | GET    | `/api/courts/{id}`     | Public   | Get a court           |
-| POST   | `/api/courts`          | Public   | Create a court        |
-| GET    | `/api/bookings`        | Public   | List bookings         |
+| GET    | `/api/bookings`        | Required | List your bookings    |
 | POST   | `/api/bookings`        | Required | Create a booking      |
-| DELETE | `/api/bookings/{id}`   | Required | Cancel a booking      |
+| DELETE | `/api/bookings/{id}`   | Required | Cancel your booking   |
 
 ## Authentication and security
 
@@ -122,8 +136,8 @@ Registration hashes the password with BCrypt before persistence; the raw
 password is never stored or returned. Login is handled by Spring Security's
 authentication manager and stored in the HTTP session, so the browser remains
 authenticated through a session cookie (the frontend sends credentials with
-each request). Route protection is defined in `SecurityConfig`: only
-`POST /api/bookings` and `DELETE /api/bookings/{id}` require authentication.
+each request). Route protection is defined in `SecurityConfig`: the
+auth endpoints and court list are public, everything else requires a login.
 
 CSRF protection is disabled to keep the single-page-application and session
 login straightforward. This is an acceptable simplification for an academic

@@ -24,8 +24,4 @@ public class CourtService {
         return courtRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Court not found with id " + id));
     }
-
-    public Court createCourt(Court court) {
-        return courtRepository.save(court);
-    }
 }

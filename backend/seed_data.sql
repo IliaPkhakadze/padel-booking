@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     duration_hours   INTEGER      NOT NULL,
     paid             BOOLEAN      NOT NULL DEFAULT FALSE,
     card_last4       VARCHAR(4),
-    court_id         BIGINT       NOT NULL REFERENCES courts (id)
+    court_id         BIGINT       NOT NULL REFERENCES courts (id),
+    user_id          BIGINT       REFERENCES users (id)
 );
 
 INSERT INTO courts (name, location, price_per_hour, description) VALUES

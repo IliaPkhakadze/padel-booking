@@ -18,7 +18,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/courts" element={<Courts />} />
           <Route path="/book" element={<ProtectedRoute><CreateBooking /></ProtectedRoute>} />
-          <Route path="/bookings" element={<Bookings />} />
+          <Route path="/bookings" element={<ProtectedRoute><Bookings /></ProtectedRoute>} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Routes>
